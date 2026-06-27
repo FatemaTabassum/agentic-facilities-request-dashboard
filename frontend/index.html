@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Facilities Request Dashboard</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=IBM+Plex+Mono:wght@300;400;500;600&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+
+  <header>
+    <div class="header-left">
+      <div class="logo-mark">FR</div>
+      <div class="header-text">
+        <h1>Facilities Request Dashboard</h1>
+        <span class="subtitle">Agentic Triage System</span>
+      </div>
+    </div>
+    <div class="api-status">
+      <span class="status-dot" id="status-dot"></span>
+      <span class="status-label" id="status-label">Connecting...</span>
+    </div>
+  </header>
+
+  <main>
+    <section class="panel submit-panel">
+      <div class="panel-header">
+        <h2>Submit Request</h2>
+        <span class="panel-tag">NEW</span>
+      </div>
+
+      <form id="request-form">
+        <div class="field">
+          <label for="description">Issue Description</label>
+          <textarea
+            id="description"
+            placeholder="Describe the issue in detail — e.g. 'The AC unit in room 204 is making a loud noise and not cooling properly.'"
+            rows="5"
+            required
+          ></textarea>
+        </div>
+
+        <div class="field">
+          <label for="urgency">Urgency Level</label>
+          <div class="select-wrapper">
+            <select id="urgency" required>
+              <option value="low">Low — Not time-sensitive</option>
+              <option value="medium" selected>Medium — Needs attention soon</option>
+              <option value="urgent">Urgent — Immediate action required</option>
+            </select>
+          </div>
+        </div>
+
+        <button type="submit" id="submit-btn">
+          <span class="btn-text">Submit Request</span>
+          <span class="btn-loader" hidden>Processing...</span>
+        </button>
+
+        <div id="form-feedback" class="feedback" hidden></div>
+      </form>
+    </section>
+
+    <section class="panel requests-panel">
+      <div class="panel-header">
+        <h2>Active Requests</h2>
+        <button class="refresh-btn" id="refresh-btn" title="Refresh">↻</button>
+      </div>
+
+      <div id="requests-container">
+        <div class="loading-state">Loading requests...</div>
+      </div>
+    </section>
+  </main>
+
+  <script src="app.js"></script>
+</body>
+</html>
